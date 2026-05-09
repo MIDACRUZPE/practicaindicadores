@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador CMI - La Fogata de Don Lucho</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #fdfaf7; color: #1f2937; }
+        .card-shadow { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+        .input-focus:focus { outline: none; border-color: #ea580c; ring: 2px; ring-color: #ffedd5; }
+        .phase-card { background: white; padding: 2rem; border-radius: 1rem; border: 1px solid #f3f4f6; }
+        .arrow-up { color: #ea580c; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+    </style>
+</head>
+<body class="pb-32">
+
+    <!-- Header -->
+    <header class="bg-zinc-900 text-white py-10 px-6 mb-10 border-b-8 border-orange-600">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-center md:text-left">
+                <h1 class="text-4xl font-black tracking-tighter uppercase">El Simulador de Vuelo</h1>
+                <p class="text-orange-500 font-bold tracking-[0.2em] uppercase text-sm mt-1">Caso: La Fogata de Don Lucho</p>
+            </div>
+            <div class="bg-orange-600/10 border border-orange-600/20 p-4 rounded-lg text-center md:text-right">
+                <span class="text-[10px] text-orange-400 block uppercase font-bold mb-1">Metodología</span>
+                <span class="text-sm font-bold italic">Simulador Low-Cost (Aprender haciendo)</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4">
+        
+        <!-- Identificación -->
+        <section class="bg-white p-8 rounded-2xl card-shadow mb-10 border-l-8 border-zinc-900">
+            <h2 class="text-lg font-black mb-6 flex items-center gap-2 uppercase tracking-tight">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-orange-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+                Arquitectos del Tablero
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                    <label class="block text-[10px] font-bold text-zinc-400 uppercase mb-2 tracking-widest">Integrantes del Equipo</label>
+                    <input type="text" id="integrantes" data-save="true" class="w-full p-3 border-2 border-zinc-100 rounded-xl input-focus font-medium" placeholder="Nombres completos">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-zinc-400 uppercase mb-2 tracking-widest">Materia / Facultad</label>
+                    <input type="text" id="materia" data-save="true" class="w-full p-3 border-2 border-zinc-100 rounded-xl input-focus font-medium" placeholder="Ej. Gerencia Estratégica">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-bold text-zinc-400 uppercase mb-2 tracking-widest">Reto Técnico</label>
+                    <input type="text" id="ejercicio" data-save="true" class="w-full p-3 border-2 border-zinc-100 rounded-xl input-focus font-medium" value="Tablero de Navegación (CMI Applied)">
+                </div>
+            </div>
+        </section>
+
+        <!-- NARRATIVA COMPLETA DEL CASO -->
+        <section class="bg-orange-50 p-8 rounded-2xl mb-12 border-2 border-orange-100 relative overflow-hidden">
+            <div class="absolute top-0 right-0 p-4 opacity-5">
+                <svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            
+            <h2 class="text-2xl font-black text-orange-900 mb-6 uppercase italic tracking-tighter">Estudio de Caso: El Dilema de La Fogata Ahumada</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div class="space-y-4">
+                    <h3 class="font-bold text-orange-800 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" /></svg>
+                        1. El Escenario de Crisis
+                    </h3>
+                    <p class="text-sm text-orange-950 leading-relaxed text-justify">
+                        "La Fogata de Don Lucho" es famosa por su carne a la llanera, pero últimamente el caos reina en la cocina. Don Lucho, el dueño pragmático, nota que aunque el restaurante se llena, las quejas en Google Maps han subido y los meseros se ven agotados. Él cree que el único indicador que importa es "cuánto dinero quedó en la caja al final del día". Te entrega una carpeta con datos recolectados: facturas escritas a mano, una lista de asistencia incompleta y una nota sobre el horno que se apaga.
+                    </p>
+                    <blockquote class="border-l-4 border-orange-400 pl-4 py-2 italic text-sm text-orange-800 bg-white/50 rounded-r-lg">
+                        "No quiero software caro. Quiero un tablero que me diga qué está pasando antes de que me quede sin clientes. Pero si me pones a llenar 20 tablas, prefiero cerrar y dedicarme a otra cosa".
+                    </blockquote>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl border border-orange-200 shadow-sm">
+                    <h3 class="font-bold text-zinc-800 text-xs uppercase tracking-widest mb-4 border-b pb-2">2. Variables y Hechos del Mes</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-3 bg-zinc-50 rounded-lg">
+                            <span class="block text-[10px] text-zinc-400 font-bold uppercase">Ventas Totales</span>
+                            <span class="text-lg font-black text-zinc-800">$45.000.000</span>
+                        </div>
+                        <div class="p-3 bg-zinc-50 rounded-lg">
+                            <span class="block text-[10px] text-zinc-400 font-bold uppercase">Capacidad</span>
+                            <span class="text-lg font-black text-zinc-800">50 Mesas</span>
+                        </div>
+                        <div class="p-3 bg-zinc-50 rounded-lg">
+                            <span class="block text-[10px] text-zinc-400 font-bold uppercase">Demora Promedio</span>
+                            <span class="text-lg font-black text-orange-600">45 min</span>
+                        </div>
+                        <div class="p-3 bg-zinc-50 rounded-lg">
+                            <span class="block text-[10px] text-zinc-400 font-bold uppercase">Capacitación</span>
+                            <span class="text-lg font-black text-red-600">2 de 12 emp.</span>
+                        </div>
+                    </div>
+                    <p class="text-[10px] mt-4 text-zinc-500 italic">Ocupación: 40 mesas fines de semana / 10 entre semana. Quejas: 15 clientes registrados por demora.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TALLER PASO A PASO -->
+        <div class="space-y-16">
+
+            <!-- FASE 1: MAPA DE HIPÓTESIS CONECTADO -->
+            <section class="phase-card border-t-8 border-orange-600">
+                <header class="mb-10 text-center">
+                    <h3 class="text-2xl font-black text-zinc-800 uppercase tracking-tighter">Fase 1: Mapa de Hipótesis Estratégicas</h3>
+                    <p class="text-sm text-zinc-500 mt-2 italic">Construye la lógica de causa y efecto de abajo hacia arriba.</p>
+                </header>
+
+                <div class="flex flex-col items-center space-y-6 max-w-3xl mx-auto">
+                    
+                    <!-- FINANZAS -->
+                    <div class="w-full bg-zinc-900 text-white p-6 rounded-2xl shadow-xl relative">
+                        <div class="absolute -top-3 left-6 bg-orange-600 text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest">Nivel 4: Finanzas</div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                            <div>
+                                <label class="block text-[10px] text-orange-400 font-bold uppercase mb-1">Indicador Propuesto</label>
+                                <input type="text" id="mapa_fin_ind" data-save="true" class="w-full bg-zinc-800 p-2 rounded-lg border border-zinc-700 text-sm focus:border-orange-500 outline-none" placeholder="Nombre del indicador">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-orange-400 font-bold uppercase mb-1">Justificación del Impacto</label>
+                                <textarea id="mapa_fin_jus" data-save="true" class="w-full bg-zinc-800 p-2 rounded-lg border border-zinc-700 text-xs h-16 outline-none focus:border-orange-500" placeholder="¿Cómo afecta el bolsillo de Don Lucho?"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="arrow-up">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" /></svg>
+                    </div>
+
+                    <!-- CLIENTE -->
+                    <div class="w-full bg-white p-6 rounded-2xl border-2 border-zinc-100 shadow-md relative">
+                        <div class="absolute -top-3 left-6 bg-zinc-800 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest">Nivel 3: Cliente</div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                            <div>
+                                <label class="block text-[10px] text-zinc-400 font-bold uppercase mb-1">Indicador Propuesto</label>
+                                <input type="text" id="mapa_cli_ind" data-save="true" class="w-full bg-zinc-50 p-2 rounded-lg border border-zinc-200 text-sm focus:border-orange-500 outline-none" placeholder="Ej: % de Quejas en Google">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-zinc-400 font-bold uppercase mb-1">Justificación del Impacto</label>
+                                <textarea id="mapa_cli_jus" data-save="true" class="w-full bg-zinc-50 p-2 rounded-lg border border-zinc-200 text-xs h-16 outline-none focus:border-orange-500" placeholder="¿Cómo cambia la percepción del cliente?"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="arrow-up text-zinc-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" /></svg>
+                    </div>
+
+                    <!-- PROCESOS -->
+                    <div class="w-full bg-white p-6 rounded-2xl border-2 border-zinc-100 shadow-md relative">
+                        <div class="absolute -top-3 left-6 bg-zinc-800 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest">Nivel 2: Procesos Internos</div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                            <div>
+                                <label class="block text-[10px] text-zinc-400 font-bold uppercase mb-1">Indicador Propuesto</label>
+                                <input type="text" id="mapa_pro_ind" data-save="true" class="w-full bg-zinc-50 p-2 rounded-lg border border-zinc-200 text-sm focus:border-orange-500 outline-none" placeholder="Ej: Ciclo de preparación">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-zinc-400 font-bold uppercase mb-1">Justificación del Impacto</label>
+                                <textarea id="mapa_pro_jus" data-save="true" class="w-full bg-zinc-50 p-2 rounded-lg border border-zinc-200 text-xs h-16 outline-none focus:border-orange-500" placeholder="¿Qué mejora en la cocina u operación?"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="arrow-up text-zinc-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" /></svg>
+                    </div>
+
+                    <!-- APRENDIZAJE -->
+                    <div class="w-full bg-orange-50 p-6 rounded-2xl border-2 border-orange-200 shadow-inner relative">
+                        <div class="absolute -top-3 left-6 bg-orange-600 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest">Nivel 1: Aprendizaje y Crecimiento</div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                            <div>
+                                <label class="block text-[10px] text-orange-800 font-bold uppercase mb-1">Indicador Propuesto</label>
+                                <input type="text" id="mapa_apr_ind" data-save="true" class="w-full bg-white p-2 rounded-lg border border-orange-200 text-sm focus:border-orange-500 outline-none" placeholder="Ej: Nivel de capacitación técnica">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] text-orange-800 font-bold uppercase mb-1">Justificación del Impacto</label>
+                                <textarea id="mapa_apr_jus" data-save="true" class="w-full bg-white p-2 rounded-lg border border-orange-200 text-xs h-16 outline-none focus:border-orange-500" placeholder="¿Cómo desbloquea el resto del mapa?"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- FASE 2: MATRIZ TÉCNICA -->
+            <section class="phase-card">
+                <header class="mb-8 border-b-2 border-zinc-100 pb-4">
+                    <h3 class="text-xl font-black text-zinc-800 uppercase flex items-center gap-2">
+                        <span class="bg-zinc-900 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">2</span>
+                        Matriz de Indicadores (Ingeniería de Ratios)
+                    </h3>
+                </header>
+                <div class="overflow-x-auto rounded-xl border border-zinc-200">
+                    <table class="w-full border-collapse">
+                        <thead>
+                            <tr class="bg-zinc-900 text-white text-[10px] uppercase tracking-[0.2em]">
+                                <th class="p-4 text-left">Perspectiva</th>
+                                <th class="p-4 text-left">Nombre Técnico</th>
+                                <th class="p-4 text-left">Fórmula (Ratio)</th>
+                                <th class="p-4 text-left">Fuente (Low-Cost)</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-sm">
+                            <tr class="border-b">
+                                <td class="p-4 font-black bg-zinc-50 border-r uppercase text-[10px] tracking-widest">Finanzas</td>
+                                <td class="p-0 border-r"><input type="text" id="i_f_n" data-save="true" class="w-full p-4 outline-none focus:bg-orange-50"></td>
+                                <td class="p-0 border-r"><input type="text" id="i_f_f" data-save="true" class="w-full p-4 outline-none focus:bg-orange-50" placeholder="(X-Y)/Z * 100"></td>
+                                <td class="p-0"><input type="text" id="i_f_u" data-save="true" class="w-full p-4 outline-none focus:bg-orange-50" placeholder="¿De dónde sale?"></td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-4 font-black bg-zinc-50 border-r uppercase text-[10px] tracking-widest">Cliente</td>
+                                <td class="p-0 border-r"><input type="text" id="i_c_n" data-save="true" class="w-full p-4 outline-none focus:bg-orange-50"></td>
+                                <td class="p-0 border-r"><input type="text" id="i_c_f" data-save="true" class="w-full p-4 outline-none focus:bg-orange-50"></td>
+                                <td class="p-0"><input type="text" id="i_c_u" data-save="true" class="w-full p-4 outline-none focus:bg-orange-50"></td>
+                            </tr>
+                            <tr class="border-b">
+                                <td class="p-4 font-black bg-zinc-50 border-r uppercase text-[10px] tracking-widest">Procesos</td>
+                                <td class="p-0 border-r"><input type="text" id="i_p_n" data-save="true" class="w-full p-4 outline-none focus:bg-orange-50"></td>
+                                <td class="p-0 border-r"><input type="text" id="i_p_f" data-save="true" class="w-full p-4 outline-none focus:bg-orange-50"></td>
+                                <td class="p-0"><input type="text" id="i_p_u" data-save="true" class="w-full p-4 outline-none focus:bg-orange-50"></td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-black bg-zinc-50 border-r uppercase text-[10px] tracking-widest text-orange-600">Aprendizaje</td>
+                                <td class="p-0 border-r"><input type="text" id="i_a_n" data-save="true" class="w-full p-4 outline-none focus:bg-orange-50"></td>
+                                <td class="p-0 border-r"><input type="text" id="i_a_f" data-save="true" class="w-full p-4 outline-none focus:bg-orange-50"></td>
+                                <td class="p-0"><input type="text" id="i_a_u" data-save="true" class="w-full p-4 outline-none focus:bg-orange-50"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- FASE 3: INDUCTORES (LEAD) -->
+            <section class="phase-card border-r-8 border-zinc-900">
+                <header class="mb-6">
+                    <h3 class="text-xl font-black text-zinc-800 uppercase flex items-center gap-2">
+                        <span class="bg-zinc-900 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">3</span>
+                        Inductores de Actuación (Lead Indicators)
+                    </h3>
+                    <p class="text-sm text-zinc-500 mt-1 italic">Propone una métrica que un operario pueda medir manualmente hoy para predecir el éxito de mañana.</p>
+                </header>
+                <textarea id="inductores_lead" data-save="true" class="w-full h-32 p-4 border-2 border-zinc-100 rounded-2xl input-focus text-sm shadow-inner" placeholder="Ej: Número de recomendaciones de postre hechas por cada mesero..."></textarea>
+            </section>
+
+            <!-- FASE 4: FILTRO DE SUPERVIVENCIA (MÉTRICAS AMPLIADAS) -->
+            <section class="phase-card border-l-8 border-orange-600">
+                <header class="mb-8">
+                    <h3 class="text-xl font-black text-zinc-800 uppercase flex items-center gap-2">
+                        <span class="bg-orange-600 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">4</span>
+                        Filtro de Relevancia: Higiene vs Estrategia
+                    </h3>
+                    <p class="text-sm text-zinc-500 mt-1">Don Lucho tiene datos basura en su carpeta. Ayúdalo a separar el trigo de la paja.</p>
+                </header>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                    <div class="grid grid-cols-1 gap-3 overflow-y-auto max-h-[400px] pr-2">
+                        <h4 class="text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-2 sticky top-0 bg-white py-1">Métricas encontradas:</h4>
+                        
+                        <!-- Lista Ampliada -->
+                        <div class="flex justify-between items-center p-3 bg-zinc-50 rounded-xl border border-zinc-100">
+                            <span class="text-[11px] font-bold">Color de uniformes nuevos</span>
+                            <select id="f_1" data-save="true" class="text-[10px] font-bold border rounded p-1 bg-white outline-none"><option value="">Clasificar...</option><option>Estrategia</option><option>Higiene/Ruido</option></select>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-zinc-50 rounded-xl border border-zinc-100">
+                            <span class="text-[11px] font-bold">Tiempo de preparación platos</span>
+                            <select id="f_2" data-save="true" class="text-[10px] font-bold border rounded p-1 bg-white outline-none"><option value="">Clasificar...</option><option>Estrategia</option><option>Higiene/Ruido</option></select>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-zinc-50 rounded-xl border border-zinc-100">
+                            <span class="text-[11px] font-bold">Marca del jabón de baños</span>
+                            <select id="f_3" data-save="true" class="text-[10px] font-bold border rounded p-1 bg-white outline-none"><option value="">Clasificar...</option><option>Estrategia</option><option>Higiene/Ruido</option></select>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-zinc-50 rounded-xl border border-zinc-100">
+                            <span class="text-[11px] font-bold">Cantidad de servilletas al mes</span>
+                            <select id="f_4" data-save="true" class="text-[10px] font-bold border rounded p-1 bg-white outline-none"><option value="">Clasificar...</option><option>Estrategia</option><option>Higiene/Ruido</option></select>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-zinc-50 rounded-xl border border-zinc-100">
+                            <span class="text-[11px] font-bold">% de platos devueltos por cocción</span>
+                            <select id="f_5" data-save="true" class="text-[10px] font-bold border rounded p-1 bg-white outline-none"><option value="">Clasificar...</option><option>Estrategia</option><option>Higiene/Ruido</option></select>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-zinc-50 rounded-xl border border-zinc-100">
+                            <span class="text-[11px] font-bold">Número de "Likes" en Instagram</span>
+                            <select id="f_6" data-save="true" class="text-[10px] font-bold border rounded p-1 bg-white outline-none"><option value="">Clasificar...</option><option>Estrategia</option><option>Higiene/Ruido</option></select>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-zinc-50 rounded-xl border border-zinc-100">
+                            <span class="text-[11px] font-bold">Cumplimiento hora de llegada personal</span>
+                            <select id="f_7" data-save="true" class="text-[10px] font-bold border rounded p-1 bg-white outline-none"><option value="">Clasificar...</option><option>Estrategia</option><option>Higiene/Ruido</option></select>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-zinc-50 rounded-xl border border-zinc-100">
+                            <span class="text-[11px] font-bold">Índice de satisfacción Google Maps</span>
+                            <select id="f_8" data-save="true" class="text-[10px] font-bold border rounded p-1 bg-white outline-none"><option value="">Clasificar...</option><option>Estrategia</option><option>Higiene/Ruido</option></select>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-zinc-50 rounded-xl border border-zinc-100">
+                            <span class="text-[11px] font-bold">Gasto en bombillos de repuesto</span>
+                            <select id="f_9" data-save="true" class="text-[10px] font-bold border rounded p-1 bg-white outline-none"><option value="">Clasificar...</option><option>Estrategia</option><option>Higiene/Ruido</option></select>
+                        </div>
+                        <div class="flex justify-between items-center p-3 bg-zinc-50 rounded-xl border border-zinc-100">
+                            <span class="text-[11px] font-bold"># Recomendaciones postres por mesa</span>
+                            <select id="f_10" data-save="true" class="text-[10px] font-bold border rounded p-1 bg-white outline-none"><option value="">Clasificar...</option><option>Estrategia</option><option>Higiene/Ruido</option></select>
+                        </div>
+                    </div>
+                    <div class="flex flex-col h-full">
+                        <label class="text-[10px] font-bold text-zinc-400 uppercase mb-2">Justificación Técnica del Filtro</label>
+                        <textarea id="f_jus" data-save="true" class="flex-grow p-4 border-2 border-zinc-100 rounded-2xl input-focus text-sm" placeholder="¿Por qué descartas estos indicadores? Recuerda: Busquen la palanca, no solo la foto."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FASE 5: CAPTURA EN LA ESCASEZ -->
+            <section class="phase-card bg-zinc-900 text-white">
+                <header class="mb-6">
+                    <h3 class="text-xl font-black text-orange-500 uppercase flex items-center gap-2">
+                        <span class="bg-orange-600 text-white w-8 h-8 rounded-full flex items-center justify-center text-sm">5</span>
+                        Arquitectura del Dato en la Escasez
+                    </h3>
+                    <p class="text-sm text-zinc-400 mt-1 italic italic">¿Cómo recolectas el dato el lunes sin software? Describe tu ingeniería manual.</p>
+                </header>
+                <textarea id="captura_datos" data-save="true" class="w-full h-32 p-4 bg-zinc-800 border border-zinc-700 rounded-2xl focus:border-orange-500 outline-none text-sm text-orange-50 shadow-inner" placeholder="Ej: Usar un cronómetro y una hoja de tiza colgada al lado del horno..."></textarea>
+            </section>
+
+        </div>
+
+        <!-- RÚBRICA COMPLETA DE 5 ÍTEMS Y 4 NIVELES -->
+        <section class="mt-24 pt-12 border-t-2 border-zinc-200">
+            <h2 class="text-2xl font-black text-zinc-800 uppercase text-center mb-10 tracking-tight">Rúbrica de Evaluación (Integridad Total)</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-[10px] border-collapse bg-white shadow-xl rounded-xl overflow-hidden">
+                    <thead>
+                        <tr class="bg-zinc-900 text-white uppercase font-bold border-b border-zinc-700">
+                            <th class="p-4 border-r border-zinc-700 text-left w-32">Ítem</th>
+                            <th class="p-4 border-r border-zinc-700 bg-emerald-900/40 text-emerald-100">Excelente (4.5 - 5.0)</th>
+                            <th class="p-4 border-r border-zinc-700 text-zinc-100">Bueno (4.0 - 4.4)</th>
+                            <th class="p-4 border-r border-zinc-700 text-zinc-100">Regular (3.0 - 3.9)</th>
+                            <th class="p-4 bg-rose-900/40 text-rose-100">Bajo (1.0 - 2.9)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-zinc-600">
+                        <tr class="border-b">
+                            <td class="p-4 font-black bg-zinc-50 border-r uppercase tracking-tighter">Ingeniería de Ratios</td>
+                            <td class="p-4 border-r bg-emerald-50 text-emerald-900">Construye fórmulas matemáticas precisas y lógicas para los 4 niveles del CMI.</td>
+                            <td class="p-4 border-r">Construye fórmulas claras pero falta precisión en alguna variable.</td>
+                            <td class="p-4 border-r">Las fórmulas son confusas o solo son nombres de indicadores.</td>
+                            <td class="p-4 bg-rose-50 text-rose-900 font-medium">No presenta fórmulas matemáticas, solo nombres vagos.</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="p-4 font-black bg-zinc-50 border-r uppercase tracking-tighter">Identificación de Inductores (Lead)</td>
+                            <td class="p-4 border-r bg-emerald-50 text-emerald-900">Propone acciones operativas medibles que afectan directamente los resultados.</td>
+                            <td class="p-4 border-r">Los inductores son lógicos pero difíciles de medir manualmente.</td>
+                            <td class="p-4 border-r">Confunde inductores de actuación con indicadores de resultado.</td>
+                            <td class="p-4 bg-rose-50 text-rose-900 font-medium">No identifica inductores de causa.</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="p-4 font-black bg-zinc-50 border-r uppercase tracking-tighter">Captura en la Escasez</td>
+                            <td class="p-4 border-r bg-emerald-50 text-emerald-900">Propone métodos manuales ingeniosos y de costo cero para recolectar datos.</td>
+                            <td class="p-4 border-r">El método de captura es viable pero requiere mucho esfuerzo administrativo.</td>
+                            <td class="p-4 border-r">Propone soluciones que requieren software (incumple la premisa).</td>
+                            <td class="p-4 bg-rose-50 text-rose-900 font-medium">No propone métodos de recolección de datos.</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="p-4 font-black bg-zinc-50 border-r uppercase tracking-tighter">Mapa de Hipótesis</td>
+                            <td class="p-4 border-r bg-emerald-50 text-emerald-900">La conexión causa-efecto entre perspectivas es impecable y estratégica.</td>
+                            <td class="p-4 border-r">Existe conexión entre perspectivas, pero la lógica es débil en un punto.</td>
+                            <td class="p-4 border-r">Conexiones erráticas que no demuestran impacto real.</td>
+                            <td class="p-4 bg-rose-50 text-rose-900 font-medium">No presenta un mapa de hipótesis o no hay conexión lógica.</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 font-black bg-zinc-50 border-r uppercase tracking-tighter text-orange-600">Filtro de Relevancia</td>
+                            <td class="p-4 border-r bg-emerald-50 text-emerald-900">Discrimina con éxito entre métricas de higiene y estratégicas; elimina el "ruido".</td>
+                            <td class="p-4 border-r">Identifica la mayoría de las métricas clave, pero mantiene algo de ruido.</td>
+                            <td class="p-4 border-r">El tablero está saturado de métricas irrelevantes o de higiene.</td>
+                            <td class="p-4 bg-rose-50 text-rose-900 font-medium">No sabe diferenciar entre lo importante y lo operativo básico.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="text-[10px] text-zinc-400 mt-6 italic text-center">Nota: Cada uno de los 5 ítems se puntuará de 1 a 5. Tu nota final será el promedio simple de estos 5 resultados.</p>
+        </section>
+
+    </main>
+
+    <!-- Toolbar -->
+    <div class="fixed bottom-0 left-0 right-0 bg-zinc-900/95 backdrop-blur-md border-t border-zinc-800 p-4 z-50">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex gap-2 w-full md:w-auto">
+                <button onclick="descargarJSON()" class="flex-1 md:flex-none bg-zinc-800 hover:bg-zinc-700 text-white px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest border border-zinc-700 transition">Download JSON</button>
+                <button onclick="document.getElementById('up').click()" class="flex-1 md:flex-none bg-zinc-800 hover:bg-zinc-700 text-white px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest border border-zinc-700 transition">Upload JSON</button>
+                <input type="file" id="up" class="hidden" onchange="cargarJSON(this)">
+            </div>
+            <button onclick="abrirVistaPrevia()" class="w-full md:w-auto bg-orange-600 hover:bg-orange-500 text-white px-10 py-3 rounded-xl font-black text-xs uppercase tracking-[0.2em] shadow-xl shadow-orange-900/40 transition flex items-center justify-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>
+                Vista Previa y Generar PDF
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const inputs = document.querySelectorAll('[data-save="true"]');
+        const PREFIX = "fogata_v4_";
+
+        // LocalStorage
+        window.addEventListener('load', () => {
+            inputs.forEach(i => {
+                const val = localStorage.getItem(PREFIX + i.id);
+                if (val) i.value = val;
+                i.addEventListener('input', (e) => localStorage.setItem(PREFIX + i.id, e.target.value));
+            });
+        });
+
+        function descargarJSON() {
+            const data = {};
+            inputs.forEach(i => data[i.id] = i.value);
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `fogata_cmi_report.json`;
+            a.click();
+        }
+
+        function cargarJSON(input) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const data = JSON.parse(e.target.result);
+                for (const k in data) {
+                    const el = document.getElementById(k);
+                    if (el) { el.value = data[k]; localStorage.setItem(PREFIX + k, data[k]); }
+                }
+                alert('Sesión recuperada con éxito.');
+            };
+            reader.readAsText(input.files[0]);
+        }
+
+        function abrirVistaPrevia() {
+            const d = {};
+            inputs.forEach(i => d[i.id] = (i.tagName === 'SELECT') ? i.options[i.selectedIndex].text : i.value);
+
+            const win = window.open('', '_blank');
+            win.document.write(`
+                <html>
+                <head>
+                    <title>Reporte: La Fogata de Don Lucho</title>
+                    <script src="https://cdn.tailwindcss.com"><\/script>
+                    <style>body { font-family: sans-serif; padding: 40px; color: #111; }</style>
+                </head>
+                <body class="bg-white">
+                    <div class="max-w-4xl mx-auto border-4 border-zinc-900 p-12 relative">
+                        <header class="flex justify-between border-b-4 border-orange-600 pb-8 mb-10">
+                            <div>
+                                <h1 class="text-3xl font-black uppercase tracking-tighter">Tablero de Navegación</h1>
+                                <p class="text-sm font-bold text-orange-600 uppercase tracking-widest">Simulador de Vuelo Empresarial</p>
+                            </div>
+                            <div class="text-right text-[10px] font-black uppercase">
+                                <p>Fecha: ${new Date().toLocaleDateString()}</p>
+                                <p>Reporte: CM-892</p>
+                            </div>
+                        </header>
+
+                        <section class="grid grid-cols-2 gap-10 mb-12 bg-zinc-50 p-6 rounded-xl border border-zinc-100">
+                            <div>
+                                <span class="block text-[10px] text-zinc-400 font-bold uppercase mb-1">Equipo Arquitecto:</span>
+                                <p class="text-sm font-bold uppercase">${d.integrantes}</p>
+                            </div>
+                            <div>
+                                <span class="block text-[10px] text-zinc-400 font-bold uppercase mb-1">Materia/Contexto:</span>
+                                <p class="text-sm font-bold uppercase">${d.materia}</p>
+                            </div>
+                        </section>
+
+                        <section class="mb-12">
+                            <h2 class="text-lg font-black uppercase border-b-2 border-zinc-800 mb-6 flex justify-between">
+                                1. Mapa de Hipótesis Estratégicas <span class="text-orange-600">↑</span>
+                            </h2>
+                            <div class="space-y-4">
+                                <div class="p-4 bg-zinc-900 text-white rounded-lg">
+                                    <strong class="text-[10px] text-orange-500 uppercase block mb-1">Finanzas</strong>
+                                    <p class="text-xs font-bold">[${d.mapa_fin_ind}]</p>
+                                    <p class="text-[10px] text-zinc-400 mt-1 italic">${d.mapa_fin_jus}</p>
+                                </div>
+                                <div class="p-4 bg-zinc-100 rounded-lg">
+                                    <strong class="text-[10px] text-zinc-500 uppercase block mb-1">Cliente</strong>
+                                    <p class="text-xs font-bold">[${d.mapa_cli_ind}]</p>
+                                    <p class="text-[10px] text-zinc-600 mt-1 italic">${d.mapa_cli_jus}</p>
+                                </div>
+                                <div class="p-4 bg-zinc-100 rounded-lg">
+                                    <strong class="text-[10px] text-zinc-500 uppercase block mb-1">Procesos</strong>
+                                    <p class="text-xs font-bold">[${d.mapa_pro_ind}]</p>
+                                    <p class="text-[10px] text-zinc-600 mt-1 italic">${d.mapa_pro_jus}</p>
+                                </div>
+                                <div class="p-4 bg-orange-50 border border-orange-100 rounded-lg">
+                                    <strong class="text-[10px] text-orange-800 uppercase block mb-1">Aprendizaje</strong>
+                                    <p class="text-xs font-bold">[${d.mapa_apr_ind}]</p>
+                                    <p class="text-[10px] text-orange-700 mt-1 italic">${d.mapa_apr_jus}</p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="mb-12">
+                            <h2 class="text-lg font-black uppercase border-b-2 border-zinc-800 mb-6">2. Ingeniería de Ratios</h2>
+                            <table class="w-full border text-[10px]">
+                                <thead class="bg-zinc-900 text-white uppercase">
+                                    <tr><th class="p-2 border">Nivel</th><th class="p-2 border">Indicador</th><th class="p-2 border">Fórmula</th><th class="p-2 border text-orange-400">Fuente</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td class="p-2 border font-bold">FIN</td><td class="p-2 border uppercase">${d.i_f_n}</td><td class="p-2 border font-mono">${d.i_f_f}</td><td class="p-2 border">${d.i_f_u}</td></tr>
+                                    <tr><td class="p-2 border font-bold">CLI</td><td class="p-2 border uppercase">${d.i_c_n}</td><td class="p-2 border font-mono">${d.i_c_f}</td><td class="p-2 border">${d.i_c_u}</td></tr>
+                                    <tr><td class="p-2 border font-bold">PRO</td><td class="p-2 border uppercase">${d.i_p_n}</td><td class="p-2 border font-mono">${d.i_p_f}</td><td class="p-2 border">${d.i_p_u}</td></tr>
+                                    <tr><td class="p-2 border font-bold">APR</td><td class="p-2 border uppercase">${d.i_a_n}</td><td class="p-2 border font-mono">${d.i_a_f}</td><td class="p-2 border">${d.i_a_u}</td></tr>
+                                </tbody>
+                            </table>
+                        </section>
+
+                        <section class="mb-12 bg-zinc-50 p-6 rounded-xl">
+                            <h2 class="text-xs font-black uppercase text-zinc-400 mb-4 tracking-widest border-b pb-2">4. Clasificación de Filtros (Supervivencia)</h2>
+                            <div class="grid grid-cols-2 gap-2 text-[8px] uppercase font-bold text-zinc-600">
+                                <div>U. Color: ${d.f_1}</div>
+                                <div>Prep. Platos: ${d.f_2}</div>
+                                <div>Jabón Baño: ${d.f_3}</div>
+                                <div>Servilletas: ${d.f_4}</div>
+                                <div>Platos Dev: ${d.f_5}</div>
+                                <div>Likes IG: ${d.f_6}</div>
+                                <div>Personal: ${d.f_7}</div>
+                                <div>G. Maps: ${d.f_8}</div>
+                                <div>Bombillos: ${d.f_9}</div>
+                                <div>Recom. Postre: ${d.f_10}</div>
+                            </div>
+                            <div class="mt-4 p-3 bg-white border rounded text-[10px] italic">${d.f_jus}</div>
+                        </section>
+
+                        <section class="grid grid-cols-2 gap-8 mb-12">
+                            <div class="bg-zinc-50 p-6 rounded-xl">
+                                <h3 class="text-[10px] font-black uppercase mb-4 tracking-widest text-zinc-400">3. Inductores Lead</h3>
+                                <p class="text-xs italic leading-relaxed text-zinc-700">${d.inductores_lead}</p>
+                            </div>
+                            <div class="bg-zinc-50 p-6 rounded-xl">
+                                <h3 class="text-[10px] font-black uppercase mb-4 tracking-widest text-zinc-400">5. Captura en Escasez</h3>
+                                <p class="text-xs italic leading-relaxed text-zinc-700">${d.captura_datos}</p>
+                            </div>
+                        </section>
+
+                        <footer class="mt-20 pt-8 border-t-2 border-zinc-100 text-center">
+                            <p class="text-[8px] font-black uppercase tracking-[0.4em] text-zinc-300">Miguel Cruz • Arquitecto de Simulación</p>
+                        </footer>
+                    </div>
+
+                    <div class="fixed top-10 right-10 flex flex-col gap-4 no-print">
+                        <button onclick="window.print()" class="bg-orange-600 text-white px-8 py-3 rounded-full font-black text-xs uppercase shadow-xl">Guardar PDF</button>
+                        <button onclick="window.close()" class="bg-zinc-100 text-zinc-500 px-8 py-3 rounded-full font-black text-xs uppercase">Cerrar</button>
+                    </div>
+                </body>
+                </html>
+            `);
+        }
+    </script>
+
+</body>
+</html>
